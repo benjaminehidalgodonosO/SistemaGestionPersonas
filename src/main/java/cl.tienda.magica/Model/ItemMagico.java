@@ -25,7 +25,10 @@ public abstract class ItemMagico {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || codigo.trim().isEmpty()){
+            throw new IllegalArgumentException("EL codiggo no puede ser nulo ni estar vacio.");
+        }
+        this.codigo = codigo.trim();
     }
 
     public String getNombre() {
@@ -33,6 +36,9 @@ public abstract class ItemMagico {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()){
+            throw new IllegalArgumentException("EL nombre no puede ser nulo ni estar vacio.");
+        }
         this.nombre = nombre;
     }
 
@@ -41,7 +47,22 @@ public abstract class ItemMagico {
     }
 
     public void setRareza(String rareza) {
-        this.rareza = rareza;
+        if (rareza == null || rareza.trim().isEmpty()) {
+            throw new IllegalArgumentException("La rareza no puede ser nula ni estar vacía.");
+        }
+
+        String rarezaNormalizada = rareza.trim().toUpperCase();
+
+        switch (rarezaNormalizada) {
+            case "COMUN":
+            case "RARO":
+            case "EPICO":
+            case "LEGENDARIO":
+                this.rareza = rarezaNormalizada;
+                break;
+            default:
+                throw new IllegalArgumentException("Rareza no valida. Valores permitidos: COMUN, RARO, EPICO o LEGENDARIO.");
+        }
     }
 
     public int getStock() {
@@ -49,6 +70,9 @@ public abstract class ItemMagico {
     }
 
     public void setStock(int stock) {
+        if (stock < 0){
+            throw new IllegalArgumentException("El stock debe ser un numero entero mayor o igual a 0.");
+        }
         this.stock = stock;
     }
 
@@ -57,6 +81,9 @@ public abstract class ItemMagico {
     }
 
     public void setEstado(String estado) {
+        if (estado == null || estado.trim().isEmpty()){
+            throw new IllegalArgumentException("El estado no puede ser nulo ni estar vacio.");
+        }
         this.estado = estado;
     }
 
@@ -65,6 +92,27 @@ public abstract class ItemMagico {
     }
 
     public void setTipo(String tipo) {
-        this.tipo = tipo;
+        if (tipo == null || tipo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo no puede ser nulo ni estar vacio.");
+        }
+
+        String tipoNormalizado = tipo.trim().toUpperCase();
+
+        switch (tipoNormalizado) {
+            case "ESPADA":
+            case "ARMADURA":
+            case "POCION":
+                this.tipo = tipoNormalizado;
+                break;
+            default:
+                throw new IllegalArgumentException("Tipo no valido. Valores permitidos: ARMADURA, POCION, ESPADA.");
+        }
     }
+
+    public abstract int calcularCostoItem();
+
+    public abstract String getItem();
+
+    @Override
+    public String toString(){return "Codigo: " + codigo + "|Tipo: " + tipo + "| Nombre: " + nombre;}
 }
