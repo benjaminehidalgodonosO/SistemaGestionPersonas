@@ -26,7 +26,7 @@ public abstract class ItemMagico {
 
     public void setCodigo(String codigo) {
         if (codigo == null || codigo.trim().isEmpty()){
-            throw new IllegalArgumentException("EL codiggo no puede ser nulo ni estar vacio.");
+            throw new IllegalArgumentException("EL codigo no puede ser nulo ni estar vacio.");
         }
         this.codigo = codigo.trim();
     }
@@ -109,7 +109,7 @@ public abstract class ItemMagico {
         }
     }
 
-    public abstract int calcularCostoItem();
+    public abstract double calcularCostoItem();
 
     public abstract String getItem();
 
