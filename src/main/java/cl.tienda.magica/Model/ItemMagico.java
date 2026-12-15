@@ -6,18 +6,18 @@ public abstract class ItemMagico {
     private String rareza;
     private int stock;
     private String estado;
-    private String tipo;
+    private String tipoItem;
 
     protected ItemMagico(){
     }
 
-    public ItemMagico(String codigo, String nombre, String rareza, int stock, String estado, String tipo) {
+    public ItemMagico(String codigo, String nombre, String rareza, int stock, String estado, String tipoItem) {
         setCodigo(codigo);
         setNombre(nombre);
         setRareza(rareza);
         setStock(stock);
         setEstado(estado);
-        setTipo(tipo);
+        setTipoItem(tipoItem);
     }
 
     public String getCodigo() {
@@ -87,22 +87,22 @@ public abstract class ItemMagico {
         this.estado = estado;
     }
 
-    public String getTipo() {
-        return tipo;
+    public String getTipoItem() {
+        return tipoItem;
     }
 
-    public void setTipo(String tipo) {
-        if (tipo == null || tipo.trim().isEmpty()) {
-            throw new IllegalArgumentException("El tipo no puede ser nulo ni estar vacio.");
+    public void setTipoItem(String tipoItem) {
+        if (tipoItem == null || tipoItem.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de item no puede ser nulo ni estar vacio.");
         }
 
-        String tipoNormalizado = tipo.trim().toUpperCase();
+        String tipoNormalizado = tipoItem.trim().toUpperCase();
 
         switch (tipoNormalizado) {
             case "ESPADA":
             case "ARMADURA":
             case "POCION":
-                this.tipo = tipoNormalizado;
+                this.tipoItem = tipoNormalizado;
                 break;
             default:
                 throw new IllegalArgumentException("Tipo no valido. Valores permitidos: ARMADURA, POCION, ESPADA.");
@@ -114,5 +114,5 @@ public abstract class ItemMagico {
     public abstract String getItem();
 
     @Override
-    public String toString(){return "Codigo: " + codigo + "|Tipo: " + tipo + "| Nombre: " + nombre;}
+    public String toString(){return "Codigo: " + codigo + "|Tipo: " + tipoItem + "| Nombre: " + nombre;}
 }

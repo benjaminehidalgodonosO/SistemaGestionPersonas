@@ -11,9 +11,9 @@ public class Espada extends ItemMagico{
     public Espada() {
     }
 
-    public Espada(String codigo, String nombre, String rareza, int stock, String estado, String tipo,
+    public Espada(String codigo, String nombre, String rareza, int stock, String estado, String tipoItem,
                   int danoFisico, String elementoMagico, boolean esDosManos) {
-        super(codigo, nombre, rareza, stock, estado, tipo);
+        super(codigo, nombre, rareza, stock, estado, tipoItem);
         setDanoFisico(danoFisico);
         setElementoMagico(elementoMagico);
         this.esDosManos = esDosManos;
