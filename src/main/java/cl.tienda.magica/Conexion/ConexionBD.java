@@ -7,13 +7,13 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    // Ajusta host, puerto, SID o SERVICE_NAME y credenciales según tu Oracle local
+    // Ajusta host, puerto, SID o SERVICE_NAME y credenciales según tu Oracle local o si usas el sql benja
     private static final String URL = "jdbc:oracle:thin:@localhost:1521/XEPDB1";
     private static final String USUARIO = "SYSTEM";
     private static final String CLAVE = "1212";
 
     private ConexionBD() {
-        // Evita instanciar esta clase utilitaria
+
     }
 
     public static Connection obtenerConexion() throws PersistenciaExeption {
