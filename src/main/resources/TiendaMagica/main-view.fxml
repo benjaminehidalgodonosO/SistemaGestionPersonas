@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.tienda.magica.Controller.MainController"
+            prefWidth="1220.0" prefHeight="740.0"
+            style="-fx-background-color: #f5f6f8;">
+
+    <top>
+        <VBox style="-fx-background-color: #ffffff; -fx-padding: 14 20 10 20; -fx-border-color: #e2e5ea; -fx-border-width: 0 0 1 0;">
+            <Label text="Tienda Mágica — Registro de ítems" textFill="#111827">
+                <font>
+                    <Font name="System Bold" size="20.0"/>
+                </font>
+            </Label>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="16.0" style="-fx-padding: 14 20 10 20;" VBox.vgrow="ALWAYS">
+
+            <ScrollPane fitToWidth="true" prefWidth="430.0" minWidth="410.0"
+                        style="-fx-background-color: transparent; -fx-background: transparent;">
+                <VBox spacing="10.0"
+                      style="-fx-background-color: #ffffff; -fx-padding: 14; -fx-background-radius: 6; -fx-border-color: #e2e5ea; -fx-border-radius: 6;">
+
+                    <Label text="Datos generales" textFill="#111827">
+                        <font><Font name="System Bold" size="13.0"/></font>
+                    </Label>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Tipo" minWidth="125.0" textFill="#374151"/>
+                        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Código" minWidth="125.0" textFill="#374151"/>
+                        <TextField fx:id="txtCodigo" promptText="Ej. ESP-01" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Nombre" minWidth="125.0" textFill="#374151"/>
+                        <TextField fx:id="txtNombre" promptText="Ej. Hoja de plata" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Rareza" minWidth="125.0" textFill="#374151"/>
+                        <ComboBox fx:id="cmbRareza" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Stock" minWidth="125.0" textFill="#374151"/>
+                        <TextField fx:id="txtStock" promptText="Ej. 5" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Estado" minWidth="125.0" textFill="#374151"/>
+                        <TextField fx:id="txtEstado" promptText="Ej. Disponible" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <VBox fx:id="boxEspada" spacing="8.0" style="-fx-padding: 6 0 0 0;">
+                        <Label text="Datos de la espada" textFill="#111827">
+                            <font><Font name="System Bold" size="13.0"/></font>
+                        </Label>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Daño físico" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtDanoFisico" promptText="Ej. 35" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Elemento" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtElementoMagico" promptText="Ej. Fuego" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Dos manos" minWidth="125.0" textFill="#374151"/>
+                            <CheckBox fx:id="chkDosManos" text="Espada a dos manos (+25%)"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="boxArmadura" spacing="8.0" style="-fx-padding: 6 0 0 0;">
+                        <Label text="Datos de la armadura" textFill="#111827">
+                            <font><Font name="System Bold" size="13.0"/></font>
+                        </Label>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Defensa física" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtDefFisica" promptText="Ej. 20" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Defensa mágica" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtDefMagica" promptText="Ej. 15" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Material" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtMaterial" promptText="Ej. Acero" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Peso (kg)" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtPesoKg" promptText="Ej. 12.5" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Encantamiento" minWidth="125.0" textFill="#374151"/>
+                            <CheckBox fx:id="chkEncantable" text="Encantable (+50%)"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="boxPocion" spacing="8.0" style="-fx-padding: 6 0 0 0;">
+                        <Label text="Datos de la poción" textFill="#111827">
+                            <font><Font name="System Bold" size="13.0"/></font>
+                        </Label>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Tipo poción" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtTipoPocion" promptText="Ej. Curación" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Puntos rest." minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtPuntosRestaurados" promptText="Ej. 50" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="Dosis (ml)" minWidth="125.0" textFill="#374151"/>
+                            <TextField fx:id="txtDosisMl" promptText="Ej. 120" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <HBox spacing="10.0" style="-fx-padding: 8 0 0 0;">
+                        <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar"
+                                prefWidth="140.0" prefHeight="32.0"
+                                style="-fx-background-color: #9ecae6; -fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-background-radius: 4;"/>
+                        <Button fx:id="btnCancelarEdicion" text="Cancelar edición" onAction="#onCancelarEdicion"
+                                prefWidth="140.0" prefHeight="32.0"
+                                style="-fx-background-color: #f3f4f6; -fx-text-fill: #6b7280; -fx-border-color: #d1d5db; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <TableView fx:id="tablaItems" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #ffffff; -fx-border-color: #d1d5db;">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="90.0"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160.0"/>
+                        <TableColumn fx:id="colRareza" text="Rareza" prefWidth="110.0"/>
+                        <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="230.0"/>
+                        <TableColumn fx:id="colCosto" text="Costo" prefWidth="90.0"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="8.0">
+                    <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"
+                            prefWidth="65.0" prefHeight="28.0"
+                            style="-fx-background-color: #ffffff; -fx-text-fill: #111827; -fx-border-color: #cbd5e1; -fx-border-radius: 3; -fx-background-radius: 3;"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"
+                            prefWidth="75.0" prefHeight="28.0"
+                            style="-fx-background-color: #e6f4fb; -fx-text-fill: #0f172a; -fx-border-color: #7dd3fc; -fx-border-radius: 3; -fx-background-radius: 3;"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 6 20 14 20;">
+            <Label fx:id="lblEstado" text="Listo" maxWidth="Infinity" HBox.hgrow="ALWAYS" wrapText="true"
+                   style="-fx-background-color: #eef6e9; -fx-text-fill: #1f4d2e; -fx-padding: 8 12; -fx-border-color: #b7d7a8; -fx-border-radius: 3; -fx-background-radius: 3;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
